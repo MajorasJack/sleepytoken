@@ -1060,6 +1060,9 @@ fn worker(i: usize, shared: &Mutex<Shared>, log: &Log, opts: &Options, night: &P
                 .map(|w| format!(", stopped: {w}"))
                 .unwrap_or_default()
         );
+        // The run has ended and `runner::invoke` ended the agent's tools with it, so a lock a
+        // killed git left would only refuse this save and every later one in this folder.
+        tasks::clear_stale_index_lock(&task.dir);
         if let tasks::Checkpoint::Saved(stat) = tasks::checkpoint(&task.dir, &msg) {
             log.emit("saved", me, &task.slug, &stat);
         }
