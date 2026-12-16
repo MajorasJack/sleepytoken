@@ -269,9 +269,10 @@ Set `SLEEPYTOKEN_HOME=/some/folder` to move that whole folder instead, for examp
   told to ignore it and note it. The picker's summary of a task is marked the same way. This is still
   only a prompt. An issue assigned to you is text someone else wrote, and the agents with no block
   above act on what they read.
-- **Your own git hooks do not run.** sleepytoken's own git commands, its checkpoints and the worktree
-  it adds for a fix, run with hooks and `core.fsmonitor` turned off, so neither your hooks nor a hook
-  an agent wrote into `.git` runs outside the agent's sandbox.
+- **Checkpoints run no git hooks.** The checkpoint commits and the worktree sleepytoken adds for a fix
+  run with hooks and `core.fsmonitor` turned off, so your `post-commit` and `post-checkout` hooks do
+  not run on them. This does not stop everything a task folder's `.git` can name: a `clean` filter set
+  in its config still runs when sleepytoken checkpoints, outside any sandbox the agent had.
 - **The picker only reads.** Choosing the night's work needs no tools, and some ideas are the text of
   GitHub issues other people can write. So Claude Code picks with no MCP servers and `Bash`, `Edit`, `Write`, `WebFetch` and
   `WebSearch` denied, Codex with its `read-only` sandbox (no network), and Gemini CLI and Qwen Code without
